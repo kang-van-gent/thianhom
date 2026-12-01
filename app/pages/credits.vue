@@ -14,9 +14,8 @@ function licenseUrl(license: string) {
 
 <template>
   <PageShell>
+    <PageHero :title="copy.credits.title" image="watpho-figures" :crumbs="[{ label: copy.credits.title }]" compact />
     <section class="wrap pt-4 pb-24">
-      <Breadcrumbs :items="[{ label: copy.credits.title }]" />
-      <h1 class="mt-3">{{ copy.credits.title }}</h1>
       <p class="mt-6 max-w-[65ch]">{{ copy.credits.intro }}</p>
       <p class="mt-4 max-w-[65ch]">{{ copy.credits.video }} <a href="https://mixkit.co/license/" target="_blank" rel="noopener" class="underline">mixkit.co/license<span class="sr-only"> {{ copy.ui.newTab }}</span></a></p>
       <ul class="mt-10 divide-y divide-line">

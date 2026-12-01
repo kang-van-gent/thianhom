@@ -8,98 +8,156 @@
   --font-sans: 'Inter Variable', 'Noto Sans Thai Looped', system-ui, sans-serif;
   --font-display: 'Manrope Variable', 'Noto Sans Thai Looped', system-ui, sans-serif;
 
-  /* Brand palette: about 80% of every page */
-  --color-navy: #142b49;
-  --color-navy-soft: #294766;
+  /* Dark theme made from the brand navy. Warm colours come from the salon photos. */
+  --color-night: #0d1c31; /* page */
+  --color-navy: #142b49; /* raised sections */
+  --color-navy-soft: #294766; /* highlighted sections */
+  --color-ivory: #f7f5ef;
   --color-sand: #ded5c6;
   --color-sage: #718577;
-  --color-charcoal: #242b33;
-  /* Supporting tints: candlelight and a pale sage mist */
-  --color-mist: #e3eae4;
-  --color-candle: #f1c27d;
-  --color-candle-soft: #fbeed6;
 
-  --radius-card: 1.1rem;
-  --radius-sheet: 2.25rem;
+  --radius-image: 16px;
+  --radius-button: 8px;
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* These follow the surface an element sits on. See "Surfaces" below. */
 @theme inline {
   --color-ink: var(--ink);
+  --color-muted: var(--muted);
   --color-heading: var(--heading);
   --color-line: var(--line);
-  --color-accent: var(--accent);
+  --color-control: var(--control);
 }
 
-@custom-variant tall (@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference));
+/* Wide screens and sideways phones: the hero text sits on top of the video */
+@custom-variant overlay {
+  @media (min-width: 1024px), (max-height: 500px) { @slot; }
+}
+/* Phones held sideways */
+@custom-variant short (@media (max-height: 500px));
 
 @utility btn {
-  @apply inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-7 py-3 font-semibold leading-tight transition-colors duration-200;
+  @apply inline-flex min-h-14 items-center justify-center gap-3 rounded-button px-6 py-3 font-semibold leading-tight transition-colors duration-200;
 }
 
 @layer base {
-  /* Surfaces: each background sets the text, line and button colours that are readable on it. */
-  body, .bg-navy, .bg-navy-soft {
-    --ink: #eef1ee; --heading: #fff; --line: rgb(255 255 255 / 0.28); --accent: var(--color-candle);
-    --call-bg: var(--color-candle); --call-hover: var(--color-candle-soft); --call-ink: var(--color-navy);
-    color: var(--ink);
-  }
-  .bg-mist, .bg-sand, .bg-candle, .bg-candle-soft {
-    --ink: var(--color-charcoal); --heading: var(--color-navy); --line: rgb(20 43 73 / 0.25); --accent: var(--color-sage);
-    --call-bg: var(--color-navy); --call-hover: var(--color-navy-soft); --call-ink: #fff;
-    color: var(--ink);
-  }
+  :root { --section-space: clamp(48px, 7vw, 104px); }
 
-  /* Larger base size for comfortable reading. rem-based, so browser zoom and text settings still work. */
-  html { font-size: 112.5%; -webkit-text-size-adjust: 100%; scroll-padding-top: 6.5rem; }
-  body { @apply bg-navy font-sans antialiased; font-size: 1.0625rem; line-height: 1.65; overflow-x: clip; overflow-wrap: anywhere; }
-  @media (min-width: 768px) { body { font-size: 1.125rem; } }
-  h1, h2, h3 { @apply font-display font-bold text-heading; line-height: 1.14; letter-spacing: -0.02em; }
-  h1, .h1 { font-size: clamp(2rem, 1.35rem + 2.5vw, 3.5rem); }
-  h2, .h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem); }
-  h3 { font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem); line-height: 1.3; }
-  /* Long Dutch words need to break on small phones. */
-  @media (max-width: 639px) { h1, h2, h3 { hyphens: auto; } }
+  /* Surfaces: each background sets the text, line and button colours that are readable on it. */
+  body, .bg-night, .bg-navy, .bg-navy-soft {
+    --ink: #e9e6dd; --muted: #b9c3ce; --heading: var(--color-ivory); --line: rgb(247 245 239 / 0.18); --control: rgb(247 245 239 / 0.5);
+    --call-bg: var(--color-ivory); --call-hover: var(--color-sand); --call-ink: var(--color-navy); --focus: var(--color-sand);
+    color: var(--ink);
+  }
+  /* The lighter blue needs slightly brighter secondary text. */
+  .bg-navy-soft { --muted: #d3dae1; --line: rgb(247 245 239 / 0.26); --control: rgb(247 245 239 / 0.62); }
+
+  /* 1rem = 18px: the top of the brief's range, for comfortable reading. Browser zoom still works. */
+  html { color-scheme: dark; background: var(--color-night); font-size: 112.5%; -webkit-text-size-adjust: 100%; scroll-padding-top: 6.5rem; }
+  /* Keeps content clear of the notch when a phone is held sideways. */
+  body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-night font-sans antialiased; font-size: 1rem; line-height: 1.6; overflow-x: clip; overflow-wrap: anywhere; }
+
+  h1, h2, h3 { @apply font-display text-heading; line-height: 1.12; letter-spacing: -0.018em; text-wrap: balance; }
+  h1, .h1 { font-size: clamp(36px, 5vw, 68px); font-weight: 650; line-height: 1.06; }
+  h2, .h2 { font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; }
+  h3 { font-size: clamp(20px, 1.6vw, 24px); font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
+  /* If a long Dutch word doesn't fit, break it between syllables, never mid-syllable. */
+  h1, h2, h3 { hyphens: auto; hyphenate-limit-chars: 14 6 6; }
   /* Thai vowels and tone marks need more room above and below the line. */
-  html:lang(th) :is(h1, h2, h3, .h1, .h2) { line-height: 1.45; letter-spacing: 0; font-weight: 600; text-wrap: balance; }
-  html:lang(th) body { line-height: 1.85; }
+  html:lang(th) :is(h1, h2, h3, .h1, .h2) { line-height: 1.45; letter-spacing: 0; font-weight: 600; }
+  html:lang(th) :is(h1, .h1) { font-size: clamp(34px, 4.2vw, 56px); }
+  html:lang(th) body { line-height: 1.8; }
+
   p { text-wrap: pretty; }
   button { cursor: pointer; }
-  /* Two-tone ring: yellow shows up on blue, navy shows up on light sections. */
-  :focus-visible { outline: 3px solid var(--color-candle); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-navy); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
   main:focus { outline: none; }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1240px] px-5 md:px-8; }
-  .section { @apply relative py-16 md:py-24 lg:py-28; }
-  /* A section that slides over the previous one like a fresh sheet. */
-  .sheet { @apply -mt-9 rounded-t-sheet; }
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-4 md:px-6; }
+  .section { padding-block: var(--section-space); }
+  .lead { @apply text-[1.12rem] text-muted md:text-[1.2rem]; }
+  .eyebrow { @apply text-[0.89rem] font-semibold text-sand; letter-spacing: 0.06em; }
+  .frame { @apply relative overflow-hidden rounded-image bg-navy; }
+  .frame img { @apply absolute inset-0 h-full w-full object-cover; }
+  /* Keeps the hero text readable over every clip. Check the contrast again if a clip changes. */
+  /* Upright phones: the text overlaps the video by 2rem, so this uses fixed heights, not percentages. */
+  .hero-shade { background: linear-gradient(to top, var(--color-night) 1.4rem, rgb(13 28 49 / 0.86) 2.3rem, rgb(13 28 49 / 0.4) 4.2rem, transparent 7rem); }
+  @media (min-width: 1024px), (max-height: 500px) {
+    .hero-shade {
+      background:
+        linear-gradient(to top, var(--color-night), transparent 22%),
+        linear-gradient(to right, rgb(13 28 49 / 0.93), rgb(13 28 49 / 0.86) 36%, rgb(13 28 49 / 0.74) 50%, rgb(13 28 49 / 0.2) 72%, transparent 88%);
+    }
+  }
+  /* Sideways phones: the text takes up more of the width, so the dark part reaches further. */
+  @media (max-width: 1023px) and (max-height: 500px) {
+    .hero-shade { background: linear-gradient(to right, rgb(13 28 49 / 0.94), rgb(13 28 49 / 0.9) 58%, rgb(13 28 49 / 0.8) 70%, rgb(13 28 49 / 0.15) 92%); }
+  }
+  /* Sections with a photo behind them. See SectionBackground.vue. */
+  .on-photo { @apply relative isolate overflow-clip; --muted: var(--ink); }
+  /*
+   * Smaller screens, `tall`: the photo sits above the text and fades out before it starts.
+   * --photo-space is the empty space above the text, and everything else is worked out from it.
+   */
+  .on-photo { --photo-space: 13rem; }
+  .photo-space { padding-top: var(--photo-space); }
+  .photo-top { bottom: auto; height: calc(var(--photo-space) + 4rem); }
+  .shade-tall { background: linear-gradient(to bottom, rgb(13 28 49 / 0.05), rgb(13 28 49 / 0.15) calc(var(--photo-space) - 4rem), rgb(13 28 49 / 0.88) calc(var(--photo-space) + 1.5rem), var(--color-night) calc(var(--photo-space) + 3.5rem)); }
+  .shade-band { background: rgb(13 28 49 / 0.86); }
+  /*
+   * Wide screens: --edge is where the text ends. It's measured like the text itself (page margin plus
+   * text width), not as a percentage, so the text is on the dark part at every screen width.
+   */
+  @media (min-width: 1024px) {
+    .photo-space { padding-top: 0; }
+    .photo-top { bottom: 0; height: auto; }
+    .photo-shade {
+      --edge: calc(max(0px, (100vw - 1240px) / 2) + var(--text));
+      background: linear-gradient(var(--side), rgb(13 28 49 / 0.93), rgb(13 28 49 / 0.86) calc(var(--edge) * 0.7), rgb(13 28 49 / 0.8) var(--edge), rgb(13 28 49 / 0.2) calc(var(--edge) + 14rem), rgb(13 28 49 / 0.06) calc(var(--edge) + 24rem));
+    }
+    .shade-left { --side: to right; --text: 34rem; }
+    .shade-right { --side: to left; --text: 28.5rem; }
+    .shade-right.photo-shade {
+      background: linear-gradient(to left, rgb(13 28 49 / 0.93), rgb(13 28 49 / 0.86) calc(var(--edge) * 0.7), rgb(13 28 49 / 0.78) var(--edge), rgb(13 28 49 / 0.1) calc(var(--edge) + 5rem), transparent calc(var(--edge) + 12rem));
+    }
+  }
+  /* Page heroes. On short phones the photo gets smaller, so the call button stays in view. */
+  .page-hero { --photo-space: clamp(2.4rem, calc(100svh - 34rem), 13rem); }
+  /* Sideways phones: the photo fills the section behind the text. */
+  @media (max-width: 1023px) and (max-height: 500px) {
+    .page-hero { --photo-space: 0rem; }
+    .page-hero .photo-top { bottom: 0; height: auto; }
+    .page-hero .photo-shade { background: linear-gradient(to right, rgb(13 28 49 / 0.94), rgb(13 28 49 / 0.88) 70%, rgb(13 28 49 / 0.6)); }
+  }
+  .caption { @apply mt-3 text-[0.89rem] text-muted; }
+
   .btn-call { @apply btn; background: var(--call-bg); color: var(--call-ink); }
-  .btn-call:hover { background: var(--call-hover); }
-  .text-link { @apply inline-flex min-h-12 items-center gap-2.5 font-semibold text-heading underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:decoration-heading; }
-  .frame { @apply relative overflow-hidden rounded-card; }
-  .frame > img { @apply h-full w-full object-cover; }
+  .btn-outline { @apply btn border border-control text-heading; }
+  .text-link { @apply inline-flex min-h-12 items-center gap-2.5 font-semibold text-heading underline decoration-1 underline-offset-[6px] transition-[text-underline-offset] duration-200; }
+  /* Only with a real pointer. On touch screens hover styles would stay on after a tap. */
+  @media (hover: hover) {
+    .btn-call:hover { background: var(--call-hover); }
+    .btn-outline:hover { border-color: var(--heading); }
+    .text-link:hover, .group:hover .text-link { text-underline-offset: 9px; }
+  }
+  /* Tap feedback */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.btn, .btn-call, .btn-outline, .tap) { transition: background-color 0.2s, border-color 0.2s, scale 0.2s var(--ease-calm); }
+    :is(.btn, .btn-call, .btn-outline, .tap):active { scale: 0.98; }
+  }
 }
 
-/* Curved inner corners where the hero panel meets the video */
-@media (min-width: 1024px) {
-  .notch::before, .notch::after { content: ''; position: absolute; width: 2rem; height: 2rem; pointer-events: none; background: radial-gradient(circle at 100% 0, transparent 1.97rem, var(--color-navy) 2rem); }
-  .notch::before { left: 0; top: -1.97rem; }
-  .notch::after { right: -1.97rem; bottom: 0; }
-}
-
-/* Before hydration only. See the inline script in nuxt.config.ts. */
-.motion-pending :is([data-motion='reveal'], [data-motion='lines'], [data-motion='group'] > *, [data-motion='clip']) { visibility: hidden; }
-
-/* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: clip; }
+/* Something focused with the keyboard is always fully visible, wherever its scroll animation is. */
+[data-motion]:focus-within, [data-motion='group'] > :focus-within { opacity: 1 !important; }
 
 .track { scrollbar-width: thin; scrollbar-color: var(--color-sage) transparent; }
-dialog.menu::backdrop { background: rgb(20 43 73 / 0.4); }
+dialog::backdrop { background: rgb(6 14 26 / 0.7); }
+dialog.lightbox::backdrop { background: rgb(6 14 26 / 0.95); }
+html:has(dialog[open]) { overflow: hidden; }
 
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }

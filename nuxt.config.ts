@@ -1,8 +1,12 @@
 import tailwindcss from '@tailwindcss/vite'
+import { readdir, rm } from 'node:fs/promises'
+import { join } from 'node:path'
 import { business } from './app/data/business'
+import { previewApproved, previewFiles, type PhotoId } from './app/data/salon-approval'
 
 // Unapproved legal pages return 404 on the live site, so the build must skip them too.
-const hideLegalPages = process.env.NUXT_PUBLIC_SITE_STAGE === 'live' && !business.legalPagesApproved
+const isLive = process.env.NUXT_PUBLIC_SITE_STAGE === 'live'
+const hideLegalPages = isLive && !business.legalPagesApproved
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -52,14 +56,24 @@ export default defineNuxtConfig({
     head: {
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#142B49' },
+        { name: 'color-scheme', content: 'dark' },
+        { name: 'theme-color', content: '#0D1C31' },
       ],
-      // Hides animated elements before hydration. Skipped for reduced motion, and
-      // always lifted after 3.5s so content can never stay hidden if a script fails.
-      script: [{
-        innerHTML: `(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion-pending');setTimeout(function(){d.classList.remove('motion-pending')},3500)})(document.documentElement)`,
-        tagPosition: 'head',
-      }],
+    },
+  },
+
+  hooks: {
+    // Hiding an unapproved photo or video on the page isn't enough: its file could still be opened directly.
+    // This removes those files from live builds.
+    async 'nitro:build:public-assets'(nitro) {
+      if (!isLive) return
+      const hidden = (Object.keys(previewApproved) as PhotoId[]).filter(id => !previewApproved[id]).flatMap(id => previewFiles[id])
+      for (const name of ['images/salon', 'video']) {
+        const folder = join(nitro.options.output.publicDir, name)
+        for (const file of await readdir(folder).catch(() => [])) {
+          if (hidden.includes(file.replace(/(-\d+)?\.(avif|webp|jpg|mp4)$/, ''))) await rm(join(folder, file))
+        }
+      }
     },
   },
 
@@ -68,7 +82,12 @@ export default defineNuxtConfig({
       // "/" is handled by public/index.html, because the i18n module never prerenders it.
       crawlLinks: true,
       failOnError: true,
-      ignore: hideLegalPages ? [/^\/(nl|en|th)\/(privacy|cookies|bedrijfsgegevens|legal-notice)\/?$/] : [],
+      ignore: [
+        // The i18n module also adds "/nl" next to "/nl/". Both are written to nl/index.html at the
+        // same time, which can corrupt the file. Only build the version with the slash.
+        /^\/(nl|en|th)$/,
+        ...(hideLegalPages ? [/^\/(nl|en|th)\/(privacy|cookies|bedrijfsgegevens|legal-notice)\/?$/] : []),
+      ],
       routes: ['/nl/', '/en/', '/th/', '/sitemap.xml', '/robots.txt'],
     },
   },

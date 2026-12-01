@@ -1,21 +1,30 @@
 <script setup lang="ts">
-/** Switches between short silent clips. Falls back to still pictures when video can't or shouldn't play. */
+/**
+ * Full-width background that switches between short silent clips.
+ * Shows still pictures when video can't or shouldn't play.
+ */
 const SCENE_SECONDS = 8
-const scenes = ['touch', 'art', 'candle'] as const
 
 const { copy } = useSite()
+const { available } = useImages()
+// The salon clip is made from a retouched photo, so it follows the same approval rule as the photos.
+const scenes = [available('hero-salon') ? 'salon' : 'art', 'touch', 'candle'] as const
+const posterOf = (scene: (typeof scenes)[number]) => scene === 'salon' ? 'hero-salon' : `poster-${scene}`
+
 const root = ref<HTMLElement | null>(null)
 const index = ref(0)
 const playing = ref(false)
 const allowVideo = ref(false)
 const suffix = ref('')
-/** Clips load only when needed: the current one, plus the next one shortly before it starts. */
-const loaded = ref<boolean[]>([false, false, false])
-const started = ref<boolean[]>([false, false, false])
+/** Pictures and clips load only when needed: the current scene, then the next one shortly before it starts. */
+const stills = ref([true, false, false])
+const loaded = ref([false, false, false])
+const started = ref([false, false, false])
 
 const videos: (HTMLVideoElement | null)[] = []
 const bars: (HTMLElement | null)[] = []
 let timer: gsap.core.Tween | undefined
+let pauseOld: gsap.core.Tween | undefined
 let observer: IntersectionObserver | undefined
 let onScreen = true
 
@@ -24,11 +33,12 @@ async function startClip(i: number) {
   loaded.value[i] = true
   await nextTick()
   const video = videos[i]
-  if (!video || i !== index.value || !playing.value) return
+  if (!video || i !== index.value || !playing.value || !onScreen) return
   // Autoplay can be refused, for example in battery saver. The still picture then stays visible.
   try { await video.play() } catch { /* keep the still picture */ }
 }
 
+/** This is a clock for changing scenes, so it can't follow scrolling. */
 function startTimer() {
   timer?.kill()
   bars.forEach(bar => bar && gsap.set(bar, { scaleX: 0 }))
@@ -38,10 +48,11 @@ function startTimer() {
   timer = gsap.fromTo(bar, { scaleX: 0 }, {
     scaleX: 1, duration: SCENE_SECONDS, ease: 'none', paused: !playing.value || !onScreen,
     onUpdate() {
-      if (!preloaded && allowVideo.value && this.progress() > 0.5) {
-        preloaded = true
-        loaded.value[(index.value + 1) % scenes.length] = true
-      }
+      if (preloaded || this.progress() < 0.5) return
+      preloaded = true
+      const next = (index.value + 1) % scenes.length
+      stills.value[next] = true
+      if (allowVideo.value) loaded.value[next] = true
     },
     onComplete: () => show((index.value + 1) % scenes.length),
   })
@@ -50,9 +61,11 @@ function startTimer() {
 function show(i: number) {
   const previous = index.value
   index.value = i
+  stills.value[i] = true
   if (previous !== i) {
     // Let the old clip finish fading out before pausing it.
-    gsap.delayedCall(1.3, () => { if (index.value !== previous) videos[previous]?.pause() })
+    pauseOld?.kill()
+    pauseOld = gsap.delayedCall(1.3, () => videos.forEach((video, v) => { if (v !== index.value) video?.pause() }))
     if (videos[i]) videos[i]!.currentTime = 0
   }
   startTimer()
@@ -77,7 +90,8 @@ function toggle() {
   sync()
 }
 
-onMounted(() => {
+function start() {
+  if (!root.value) return
   const saveData = (navigator as any).connection?.saveData === true
   suffix.value = window.innerWidth < 768 ? '-sm' : ''
   allowVideo.value = canAnimate() && !saveData
@@ -87,50 +101,60 @@ onMounted(() => {
     onScreen = !!entry?.isIntersecting
     sync()
   }, { threshold: 0.1 })
-  if (root.value) observer.observe(root.value)
+  observer.observe(root.value)
+}
+
+// The clips wait until the page has loaded, so they don't slow down the first picture.
+onMounted(() => {
+  if (document.readyState === 'complete') start()
+  else window.addEventListener('load', start, { once: true })
 })
 
 onUnmounted(() => {
+  window.removeEventListener('load', start)
   playing.value = false
   timer?.kill()
+  pauseOld?.kill()
   observer?.disconnect()
 })
 </script>
 
 <template>
-  <div ref="root" class="relative h-full overflow-hidden rounded-[1.6rem] bg-sand md:rounded-sheet">
-    <div data-hero-media class="absolute inset-0">
+  <div ref="root" class="overflow-hidden bg-navy">
+    <div data-motion="hero" class="absolute inset-0">
       <div
         v-for="(scene, i) in scenes" :key="scene"
         class="absolute inset-0 transition-opacity duration-[1200ms] ease-in-out"
         :class="i === index ? 'opacity-100' : 'opacity-0'"
         :aria-hidden="i !== index"
       >
-        <Pic :name="`poster-${scene}`" :eager="i === 0" sizes="100vw" class="absolute inset-0 h-full w-full object-cover" />
+        <Pic v-if="stills[i]" :name="posterOf(scene)" :eager="i === 0" :decorative="scene !== 'salon'" sizes="100vw" class="absolute inset-0 h-full w-full object-cover" />
         <video
           v-if="loaded[i]" :ref="el => { videos[i] = el as HTMLVideoElement | null }"
           class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
-          :class="started[i] ? 'opacity-100' : 'opacity-0'"
+          :class="[started[i] ? 'opacity-100' : 'opacity-0', scene === 'salon' ? 'object-[62%_50%]' : 'object-[60%_50%]']"
           :src="`/video/${scene}${suffix}.mp4`" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"
           @playing="started[i] = true"
         />
       </div>
     </div>
+    <div class="hero-shade absolute inset-0" aria-hidden="true" />
 
-    <div class="absolute right-3 bottom-12 flex items-center gap-1 rounded-full bg-navy p-1.5 text-heading lg:right-5 lg:bottom-5">
-      <button
-        v-for="(label, i) in copy.home.scenes" :key="label" type="button"
-        class="relative flex min-h-12 min-w-12 items-center justify-center rounded-full px-3 text-base font-semibold hover:bg-navy-soft md:px-4"
-        :aria-label="`${copy.ui.scene}: ${label}`" :aria-pressed="i === index" @click="show(i)"
-      >
-        <span class="hidden md:inline">{{ label }}</span>
-        <span class="absolute inset-x-3 bottom-[1.35rem] h-1 overflow-hidden rounded-full bg-white/30 md:inset-x-4 md:bottom-1.5">
-          <span :ref="el => { bars[i] = el as HTMLElement | null }" class="block h-full origin-left scale-x-0 rounded-full bg-candle" />
-        </span>
-      </button>
-      <button type="button" class="flex size-12 items-center justify-center rounded-full bg-candle text-heading hover:bg-candle-soft" :aria-label="playing ? copy.ui.pause : copy.ui.play" @click="toggle">
-        <AnimatedIcon :name="playing ? 'pause' : 'play'" :size="22" />
-      </button>
+    <div class="absolute inset-x-4 bottom-14 z-20 flex items-center justify-end gap-3 md:inset-x-6 overlay:bottom-5">
+      <p v-if="scenes[index] !== 'salon'" class="rounded-button bg-night px-3 py-1.5 text-[0.89rem]">{{ copy.ui.stock }}</p>
+      <div class="flex items-center rounded-button bg-night p-1">
+        <button
+          v-for="(scene, i) in scenes" :key="scene" type="button"
+          class="relative hidden min-h-12 items-center px-4 text-[0.95rem] font-medium text-heading lg:flex"
+          :aria-label="`${copy.ui.scene}: ${copy.home.scenes[scene]}`" :aria-pressed="i === index" @click="show(i)"
+        >
+          {{ copy.home.scenes[scene] }}
+          <span class="absolute inset-x-4 bottom-1.5 h-0.5 overflow-hidden bg-white/30"><span :ref="el => { bars[i] = el as HTMLElement | null }" class="block h-full origin-left scale-x-0 bg-sand" /></span>
+        </button>
+        <button type="button" class="flex size-12 items-center justify-center text-heading" :aria-label="playing ? copy.ui.pause : copy.ui.play" @click="toggle">
+          <AnimatedIcon :name="playing ? 'pause' : 'play'" :size="22" />
+        </button>
+      </div>
     </div>
   </div>
 </template>

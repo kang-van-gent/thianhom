@@ -21,27 +21,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Thai_massage.jpg"
  },
  {
-  "id": "mural-procession",
-  "title": "Ramakien 15",
-  "author": "Prof Ranga Sai",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ramakien_15.jpg"
- },
- {
-  "id": "mural-court",
-  "title": "Ramakien 16",
-  "author": "Prof Ranga Sai",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ramakien_16.jpg"
- },
- {
-  "id": "silk-ikat",
-  "title": "Thai Silk Sample 1 - Ban Tha Sawang",
-  "author": "JJ Harrison",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Thai_Silk_Sample_1_-_Ban_Tha_Sawang.jpg"
- },
- {
   "id": "silk-diamond",
   "title": "Thai Silk Sample 4 - Ban Tha Sawang",
   "author": "JJ Harrison",
@@ -68,13 +47,6 @@
   "author": "bigwavephoto",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Frangipani_after_rain_(Plumeria_obtusa).jpg"
- },
- {
-  "id": "benjarong",
-  "title": "曼谷班加隆高足蓋碗",
-  "author": "氏子",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E6%9B%BC%E8%B0%B7%E7%8F%AD%E5%8A%A0%E9%9A%86%E9%AB%98%E8%B6%B3%E8%93%8B%E7%A2%97.jpg"
  },
  {
   "id": "foot-hands",
@@ -138,5 +110,12 @@
   "author": "bluesbby",
   "license": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Couple_walking_(16267925833).jpg"
+ },
+ {
+  "id": "mural-procession",
+  "title": "Ramakien 15",
+  "author": "Prof Ranga Sai",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramakien_15.jpg"
  }
 ]

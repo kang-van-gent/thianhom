@@ -11,6 +11,9 @@ export interface Service {
   /** Ready for the live site. Only counts when `approved` is also true. */
   published: boolean
   icon: string
+  /** Background at the top of the page. Use a wide photo, about 1100px or more. */
+  hero: string
+  /** Card photo, then the photo further down the page. */
   images: [string, string]
   prices: { durationMinutes: number; amountEUR: number }[]
   concernIds: ConcernId[]
@@ -20,13 +23,13 @@ const s = (nl: string, en: string): Localized => ({ nl, en, th: en })
 const pending = { approved: false, published: false, prices: [] }
 
 export const services: Service[] = [
-  { id: 'thai', slug: s('thaise-massage', 'thai-massage'), ...pending, icon: 'hand', images: ['thai-tables', 'watpho-diagram'], concernIds: ['stiffness', 'neck'] },
-  { id: 'oil', slug: s('oliemassage', 'oil-massage'), ...pending, icon: 'droplets', images: ['oil-pour', 'frangipani'], concernIds: ['stress', 'legs', 'stiffness'] },
-  { id: 'relaxation', slug: s('ontspanningsmassage', 'relaxation-massage'), ...pending, icon: 'flower', images: ['lotus-pink', 'hand-care'], concernIds: ['stress', 'neck', 'backTension', 'legs', 'muscle', 'stiffness'] },
-  { id: 'deep', slug: s('deep-tissue-massage', 'deep-tissue-massage'), ...pending, icon: 'waves', images: ['shoulder-care', 'silk-diamond'], concernIds: ['muscle', 'backTension'] },
-  { id: 'foot', slug: s('voetmassage', 'foot-massage'), ...pending, icon: 'footprints', images: ['foot-hands', 'canal-day'], concernIds: ['legs'] },
-  { id: 'back', slug: s('rug-nek-schoudermassage', 'back-neck-shoulder-massage'), ...pending, icon: 'person', images: ['neck-care', 'neck-laptop'], concernIds: ['neck', 'backTension'] },
-  { id: 'sports', slug: s('sportmassage', 'sports-massage'), ...pending, icon: 'activity', images: ['stretch-floor', 'park-run'], concernIds: ['muscle'] },
+  { id: 'thai', slug: s('thaise-massage', 'thai-massage'), ...pending, icon: 'hand', hero: 'window-treatment', images: ['window-bed', 'watpho-diagram'], concernIds: ['stiffness', 'neck'] },
+  { id: 'oil', slug: s('oliemassage', 'oil-massage'), ...pending, icon: 'droplets', hero: 'frangipani', images: ['bowls', 'oil-burners'], concernIds: ['stress', 'legs', 'stiffness'] },
+  { id: 'relaxation', slug: s('ontspanningsmassage', 'relaxation-massage'), ...pending, icon: 'flower', hero: 'lotus-pink', images: ['towel-lotus', 'towel-lotus'], concernIds: ['stress', 'neck', 'backTension', 'legs', 'muscle', 'stiffness'] },
+  { id: 'deep', slug: s('deep-tissue-massage', 'deep-tissue-massage'), ...pending, icon: 'waves', hero: 'silk-diamond', images: ['thai-room-bed', 'thai-room-bed'], concernIds: ['muscle', 'backTension'] },
+  { id: 'foot', slug: s('voetmassage', 'foot-massage'), ...pending, icon: 'footprints', hero: 'foot-hands', images: ['foot-hands', 'canal-day'], concernIds: ['legs'] },
+  { id: 'back', slug: s('rug-nek-schoudermassage', 'back-neck-shoulder-massage'), ...pending, icon: 'person', hero: 'treatment-beds', images: ['treatment-beds', 'neck-laptop'], concernIds: ['neck', 'backTension'] },
+  { id: 'sports', slug: s('sportmassage', 'sports-massage'), ...pending, icon: 'activity', hero: 'park-run', images: ['stretch-floor', 'stretch-floor'], concernIds: ['muscle'] },
 ]
 
 export interface Concern {

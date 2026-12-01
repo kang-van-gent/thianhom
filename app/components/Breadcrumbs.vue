@@ -17,7 +17,7 @@ if (siteUrl) {
     <ol class="flex flex-wrap items-center gap-x-2 text-base">
       <li v-for="(item, i) in trail" :key="item.label" class="flex items-center gap-2">
         <span v-if="i" aria-hidden="true">/</span>
-        <NuxtLink v-if="item.to" :to="item.to" class="inline-flex min-h-11 items-center underline decoration-accent underline-offset-4 hover:decoration-heading">{{ item.label }}</NuxtLink>
+        <NuxtLink v-if="item.to" :to="item.to" class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2">{{ item.label }}</NuxtLink>
         <span v-else aria-current="page">{{ item.label }}</span>
       </li>
     </ol>

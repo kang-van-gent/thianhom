@@ -9,9 +9,8 @@ usePageSeo({ title: `${doc.value.title} | Thianhom Massage`, description: doc.va
 
 <template>
   <PageShell>
+    <PageHero :title="doc.title" image="lotus-pond" :crumbs="[{ label: doc.title }]" compact />
     <section class="wrap pt-4 pb-24">
-      <Breadcrumbs :items="[{ label: doc.title }]" />
-      <h1 class="mt-3">{{ doc.title }}</h1>
       <div v-for="block in doc.blocks" :key="block.h" class="mt-10 max-w-[65ch]"><h2 class="!text-[1.5rem]">{{ block.h }}</h2><p class="mt-3">{{ block.p }}</p></div>
       <dl v-if="page === 'legal' && business.legal" class="mt-10">
         <dt class="font-semibold">{{ copy.legalPages.entity }}</dt><dd>{{ business.legal.entity }}</dd>

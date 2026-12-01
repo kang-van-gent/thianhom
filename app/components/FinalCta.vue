@@ -4,13 +4,15 @@ const { copy, business, locale } = useSite()
 </script>
 
 <template>
-  <section data-motion="sheet" class="section sheet overflow-clip bg-navy-soft">
-    <SenThread shape="arc" class="absolute -right-10 bottom-0 hidden w-[34rem] text-mist/50 lg:block" />
-    <div class="wrap relative">
-      <h2 data-motion="lines" class="h1 max-w-[18ch]">{{ title ?? copy.home.ctaTitle }}</h2>
-      <p data-motion="reveal" class="mt-5 text-[1.2rem]">{{ text ?? copy.home.ctaText }}</p>
-      <div data-motion="reveal" class="mt-9"><CallButton /></div>
-      <p data-motion="reveal" class="mt-8 flex items-center gap-3"><AnimatedIcon name="pin" class="text-candle" />{{ business.street }}, {{ business.postalCode }} {{ business.city[locale] }}</p>
+  <section class="on-photo section bg-navy-soft lg:!py-36">
+    <SectionBackground image="bowls" layout="tall" />
+    <div class="wrap photo-space max-lg:pb-8">
+      <div class="max-w-[31rem]">
+        <h2 data-motion="lines">{{ title ?? copy.home.ctaTitle }}</h2>
+        <p data-motion="reveal" class="lead mt-5">{{ text ?? copy.home.ctaText }}</p>
+        <div data-motion="reveal" class="mt-8" data-final-call><CallButton /></div>
+        <p data-motion="reveal" class="mt-6">{{ business.street }}, {{ business.postalCode }} {{ business.city[locale] }}</p>
+      </div>
     </div>
   </section>
 </template>
