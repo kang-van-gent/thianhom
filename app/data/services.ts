@@ -1,0 +1,47 @@
+import type { Localized } from '~/utils/locale'
+
+export type ServiceId = 'thai' | 'oil' | 'relaxation' | 'deep' | 'foot' | 'back' | 'sports'
+export type ConcernId = 'neck' | 'backTension' | 'legs' | 'stress' | 'muscle' | 'stiffness'
+
+export interface Service {
+  id: ServiceId
+  slug: Localized
+  /** The owner has confirmed that the salon offers this. */
+  approved: boolean
+  /** Ready for the live site. Only counts when `approved` is also true. */
+  published: boolean
+  icon: string
+  images: [string, string]
+  prices: { durationMinutes: number; amountEUR: number }[]
+  concernIds: ConcernId[]
+}
+
+const s = (nl: string, en: string): Localized => ({ nl, en, th: en })
+const pending = { approved: false, published: false, prices: [] }
+
+export const services: Service[] = [
+  { id: 'thai', slug: s('thaise-massage', 'thai-massage'), ...pending, icon: 'hand', images: ['thai-tables', 'watpho-diagram'], concernIds: ['stiffness', 'neck'] },
+  { id: 'oil', slug: s('oliemassage', 'oil-massage'), ...pending, icon: 'droplets', images: ['oil-pour', 'frangipani'], concernIds: ['stress', 'legs', 'stiffness'] },
+  { id: 'relaxation', slug: s('ontspanningsmassage', 'relaxation-massage'), ...pending, icon: 'flower', images: ['lotus-pink', 'hand-care'], concernIds: ['stress', 'neck', 'backTension', 'legs', 'muscle', 'stiffness'] },
+  { id: 'deep', slug: s('deep-tissue-massage', 'deep-tissue-massage'), ...pending, icon: 'waves', images: ['shoulder-care', 'silk-diamond'], concernIds: ['muscle', 'backTension'] },
+  { id: 'foot', slug: s('voetmassage', 'foot-massage'), ...pending, icon: 'footprints', images: ['foot-hands', 'canal-day'], concernIds: ['legs'] },
+  { id: 'back', slug: s('rug-nek-schoudermassage', 'back-neck-shoulder-massage'), ...pending, icon: 'person', images: ['neck-care', 'neck-laptop'], concernIds: ['neck', 'backTension'] },
+  { id: 'sports', slug: s('sportmassage', 'sports-massage'), ...pending, icon: 'activity', images: ['stretch-floor', 'park-run'], concernIds: ['muscle'] },
+]
+
+export interface Concern {
+  id: ConcernId
+  slug: Localized
+  icon: string
+  image: string
+  serviceIds: ServiceId[]
+}
+
+export const concerns: Concern[] = [
+  { id: 'neck', slug: s('nek-schouders', 'neck-shoulder-tension'), icon: 'person', image: 'neck-laptop', serviceIds: ['back', 'relaxation', 'thai'] },
+  { id: 'backTension', slug: s('rug', 'back-tension'), icon: 'armchair', image: 'shoulder-senior', serviceIds: ['back', 'relaxation', 'deep'] },
+  { id: 'legs', slug: s('benen-voeten', 'tired-legs-feet'), icon: 'footprints', image: 'senior-walk', serviceIds: ['foot', 'relaxation', 'oil'] },
+  { id: 'stress', slug: s('stress', 'stress-relaxation'), icon: 'wind', image: 'lotus-pond', serviceIds: ['relaxation', 'oil'] },
+  { id: 'muscle', slug: s('spiervermoeidheid', 'muscle-fatigue'), icon: 'activity', image: 'park-run', serviceIds: ['sports', 'relaxation', 'deep'] },
+  { id: 'stiffness', slug: s('stijfheid', 'general-stiffness'), icon: 'sprout', image: 'stretch-senior', serviceIds: ['thai', 'oil', 'relaxation'] },
+]
