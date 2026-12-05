@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="nl-BE">
   <head>
+    <!-- Google tag. Consent starts as "denied": Analytics sets no cookies until "Accept" (same as nuxt.config.ts). -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var c = null; try { c = localStorage.getItem('thianhom-consent') } catch (e) {}
+      gtag('consent', 'default', { analytics_storage: c === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TL2NGBH5"></script>
     <meta charset="utf-8">
     <title>Thianhom Massage</title>
     <meta name="robots" content="noindex">

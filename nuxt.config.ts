@@ -9,7 +9,7 @@ const isLive = process.env.NUXT_PUBLIC_SITE_STAGE === 'live'
 const hideLegalPages = isLive && !business.legalPagesApproved
 
 // Google Tag Manager container. Set NUXT_PUBLIC_GTM_ID='' when building to switch it off.
-const gtmId = process.env.NUXT_PUBLIC_GTM_ID ?? 'GTM-M6KPWRQC'
+const gtmId = process.env.NUXT_PUBLIC_GTM_ID ?? 'GTM-TL2NGBH5'
 const consentKey = 'thianhom-consent' // same key as app/composables/useConsent.ts
 /**
  * Runs before the Google tag. Consent Mode v2 starts as "denied", so Google Analytics sets no
