@@ -59,6 +59,10 @@ export default defineNuxtConfig({
         { name: 'color-scheme', content: 'dark' },
         { name: 'theme-color', content: '#0D1C31' },
       ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/brand/logo-mark.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
     },
   },
 

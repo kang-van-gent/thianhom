@@ -12,10 +12,10 @@ const galleryPhotos = gallery.filter(name => available(name) && !isStock(name))
 
 <template>
   <PageShell>
-    <!-- 1. Hero: full-width videos. Wide screens and sideways phones: text over a darkened side. Upright phones: text below. -->
-    <section class="relative isolate overlay:flex overlay:min-h-[min(calc(100svh-85px),62rem)] overlay:items-center">
-      <HeroVideo class="relative h-[max(10rem,min(36svh,calc(100svh-30rem)))] md:h-[46svh] overlay:!absolute overlay:inset-0 overlay:h-auto overlay:min-h-0" />
-      <div class="wrap pointer-events-none relative z-10 -mt-8 overlay:mt-0 overlay:py-16 short:!py-3">
+    <!-- 1. Hero: full-screen video. Upright phones and tablets: text at the bottom over a dark fade. Wide screens and sideways phones: text over a darkened side. -->
+    <section class="relative isolate flex min-h-[max(34rem,calc(100svh-76px))] items-end md:min-h-[max(38rem,calc(100svh-84px))] overlay:min-h-[min(calc(100svh-85px),62rem)] overlay:items-center">
+      <HeroVideo class="!absolute inset-0" />
+      <div class="wrap pointer-events-none relative z-10 pt-40 pb-10 md:pb-16 overlay:py-16 short:!py-3">
         <div data-motion="outro" class="pointer-events-auto overlay:max-w-[31rem] short:!max-w-[24rem]">
           <p data-motion="reveal" class="eyebrow short:hidden">{{ copy.home.eyebrow }}</p>
           <h1 data-motion="lines" class="mt-3 md:mt-5 short:!mt-0 short:!text-[1.5rem]">{{ copy.home.heroTitle }}</h1>
@@ -29,7 +29,7 @@ const galleryPhotos = gallery.filter(name => available(name) && !isStock(name))
     </section>
 
     <!-- 2. Trust strip -->
-    <section class="wrap pt-8 md:pt-0">
+    <section class="wrap pt-2 md:pt-0">
       <ul data-motion="group" class="grid border-y border-line max-md:divide-y max-md:divide-line md:grid-cols-3 md:divide-x md:divide-line">
         <li class="py-4 text-heading md:py-6">{{ business.street }}, {{ business.city[locale] }}</li>
         <li class="py-4 text-heading md:py-6 md:text-center">{{ copy.home.trust[1] }}</li>

@@ -18,7 +18,7 @@ export const business = {
     'https://www.google.com/maps/search/?api=1&query=Thianhom%20Massage%20Maalse%20Steenweg%2034%208310%20Brugge',
   mapEmbedUrl: 'https://www.google.com/maps?q=Maalse%20Steenweg%2034%2C%208310%20Brugge&output=embed',
   /** Schema.org day names, e.g. { days: ['Monday'], opens: '10:00', closes: '20:00' } */
-  openingHours: null as OpeningHours[] | null,
+  openingHours: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '10:00', closes: '20:00' }] as OpeningHours[] | null,
   legal: null as { entity: string; enterpriseNumber: string; email: string } | null,
   /** Set to true after the owner or a legal reviewer signs off the legal pages. */
   legalPagesApproved: false,

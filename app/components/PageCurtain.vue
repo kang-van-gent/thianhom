@@ -48,8 +48,9 @@ onUnmounted(() => timeline?.kill())
   <div ref="root" class="invisible fixed inset-0 z-50" aria-hidden="true">
     <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none"><path ref="shape" fill="var(--color-navy)" /></svg>
     <div ref="brand" class="absolute inset-0 flex flex-col items-center justify-center text-heading">
-      <span class="font-display text-[2.4rem] font-extrabold tracking-tight">Thianhom</span>
-      <svg width="190" height="30" viewBox="0 0 190 30" fill="none"><path d="M4 18C40 2 62 28 96 15S152 4 186 14" stroke="var(--color-sand)" stroke-width="3" stroke-linecap="round" /></svg>
+      <img src="/brand/logo-mark.svg" alt="" width="972" height="1076" class="mb-2 h-24 w-auto">
+      <span class="wordmark text-[3.4rem]">Thianhom</span>
+      <svg width="190" height="30" viewBox="0 0 190 30" fill="none"><path d="M4 18C40 2 62 28 96 15S152 4 186 14" stroke="var(--color-gold)" stroke-width="3" stroke-linecap="round" /></svg>
     </div>
   </div>
 </template>

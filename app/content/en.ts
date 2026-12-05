@@ -11,7 +11,7 @@ export const en: Copy = {
     urgent: 'Sudden severe pain, chest pain, paralysis or a suspected blood clot? Get urgent medical help straight away. Do not come for a massage.',
     suitability: 'Are you pregnant, recently operated on, taking blood thinners or living with a medical condition? Ask your doctor first, and tell us when you call.',
     faq: 'Frequently asked questions', related: 'You may also like', pause: 'Pause video', play: 'Play video', scene: 'Show scene', openPhoto: 'Enlarge photo', closePhoto: 'Close photo', previous: 'Previous photo', next: 'Next photo',
-    stock: 'Illustrative photo', minutes: 'minutes', scrollHint: 'Swipe to see more', footer: 'A place in Bruges to take a little time for yourself.', info: 'Information', explore: 'Explore',
+    stock: 'Illustrative photo', minutes: 'minutes', duo: 'duo (2 people)', scrollHint: 'Swipe to see more', footer: 'A place in Bruges to take a little time for yourself.', info: 'Information', explore: 'Explore',
     notFoundTitle: 'This page does not exist', notFoundText: 'It may have moved. Go back to the home page, or feel free to call us.', backHome: 'Back to the home page',
   },
   nav: { massages: 'Massages', concerns: 'Body concerns', prices: 'Prices', about: 'About', contact: 'Contact', privacy: 'Privacy', cookies: 'Cookies', legal: 'Legal notice', credits: 'Image credits' },

@@ -51,8 +51,8 @@ onUnmounted(() => document.removeEventListener('pointerdown', onPointerDown))
 <template>
   <nav :aria-label="context ? `${copy.ui.language} (${context})` : copy.ui.language">
     <details ref="root" class="lang w-fit" :class="placement === 'header' ? 'sm:relative' : 'relative'" @keydown.esc="onEscape" @focusout="onFocusOut">
-      <summary class="tap flex min-h-12 cursor-pointer items-center gap-1.5 rounded-button border border-control px-2.5 font-semibold text-heading sm:gap-2 sm:px-3.5" :aria-label="`${copy.ui.language}: ${labels[locale].full}`">
-        <AnimatedIcon name="languages" :size="20" :class="{ 'max-[399px]:!hidden': placement === 'header' }" />
+      <summary class="tap flex min-h-12 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-button border border-control px-2.5 font-semibold text-heading sm:gap-2 sm:px-3.5" :aria-label="`${copy.ui.language}: ${labels[locale].full}`">
+        <AnimatedIcon name="languages" :size="20" :class="{ 'max-sm:!hidden': placement === 'header' }" />
         {{ labels[locale].short }}
         <AnimatedIcon name="chevron" :size="18" class="faq-chevron" />
       </summary>

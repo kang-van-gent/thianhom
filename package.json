@@ -13,7 +13,9 @@
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/noto-sans-thai-looped": "^5.3.0",
+    "@fontsource/pinyon-script": "^5.3.0",
     "@lucide/vue": "^1.85.0",
     "@nuxtjs/i18n": "^10.7.0",
     "@tailwindcss/vite": "^4.3.5",

@@ -8,7 +8,9 @@ const info = computed(() => showLegalPages ? (['privacy', 'cookies', 'legal', 'c
   <footer class="bg-night pt-14 pb-32 md:pt-20 md:pb-14">
     <div class="wrap grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
       <div class="col-span-2 lg:col-span-1">
-        <p class="font-display text-[1.45rem] font-bold text-heading">Thianhom Massage</p>
+        <img src="/brand/logo-mark.svg" alt="" width="972" height="1076" class="mb-3 h-24 w-auto">
+        <p class="wordmark text-[2.8rem]">Thianhom</p>
+        <p class="mt-1 font-serif text-[1.15rem] italic text-heading">Thai yoga massage wellness</p>
         <p class="mt-3 max-w-[28ch] text-muted">{{ copy.ui.footer }}</p>
         <LanguageSwitch :context="copy.ui.info" placement="up" class="mt-5" />
       </div>

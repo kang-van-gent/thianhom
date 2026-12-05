@@ -140,9 +140,9 @@ onUnmounted(() => {
     </div>
     <div class="hero-shade absolute inset-0" aria-hidden="true" />
 
-    <div class="absolute inset-x-4 bottom-14 z-20 flex items-center justify-end gap-3 md:inset-x-6 overlay:bottom-5">
-      <p v-if="scenes[index] !== 'salon'" class="rounded-button bg-night px-3 py-1.5 text-[0.89rem]">{{ copy.ui.stock }}</p>
-      <div class="flex items-center rounded-button bg-night p-1">
+    <div class="absolute inset-x-4 top-4 z-20 flex items-center justify-end gap-3 md:inset-x-6 overlay:top-auto overlay:bottom-5">
+      <p v-if="scenes[index] !== 'salon'" class="rounded-button bg-night/70 px-3 py-1.5 text-[0.89rem] backdrop-blur-sm">{{ copy.ui.stock }}</p>
+      <div class="flex items-center rounded-button bg-night/70 p-1 backdrop-blur-sm">
         <button
           v-for="(scene, i) in scenes" :key="scene" type="button"
           class="relative hidden min-h-12 items-center px-4 text-[0.95rem] font-medium text-heading lg:flex"

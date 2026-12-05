@@ -9,7 +9,7 @@ export const nl = {
     urgent: 'Plotse hevige pijn, pijn op de borst, verlamming of een vermoeden van een bloedklonter? Zoek dan meteen dringende medische hulp. Kom niet voor een massage.',
     suitability: 'Ben je zwanger, pas geopereerd, neem je bloedverdunners of heb je een medische aandoening? Vraag eerst raad aan je arts en bespreek het met ons aan de telefoon.',
     faq: 'Veelgestelde vragen', related: 'Dit past er ook bij', pause: 'Video pauzeren', play: 'Video afspelen', scene: 'Toon beeld', openPhoto: 'Foto vergroten', closePhoto: 'Foto sluiten', previous: 'Vorige foto', next: 'Volgende foto',
-    stock: 'Sfeerbeeld', minutes: 'minuten', scrollHint: 'Veeg om meer te zien', footer: 'Een plek in Brugge om even stil te staan bij jezelf.', info: 'Informatie', explore: 'Ontdek',
+    stock: 'Sfeerbeeld', minutes: 'minuten', duo: 'duo (2 personen)', scrollHint: 'Veeg om meer te zien', footer: 'Een plek in Brugge om even stil te staan bij jezelf.', info: 'Informatie', explore: 'Ontdek',
     notFoundTitle: 'Deze pagina bestaat niet', notFoundText: 'Misschien is ze verplaatst. Ga terug naar de startpagina, of bel ons gerust.', backHome: 'Terug naar de startpagina',
   },
   nav: { massages: 'Massages', concerns: 'Klachten', prices: 'Prijzen', about: 'Over ons', contact: 'Contact', privacy: 'Privacy', cookies: 'Cookies', legal: 'Bedrijfsgegevens', credits: 'Beeldverantwoording' },

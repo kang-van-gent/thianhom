@@ -8,8 +8,8 @@ const euro = (amount: number) => new Intl.NumberFormat({ nl: 'nl-BE', en: 'en-BE
 
 <template>
   <ul v-if="service.prices.length" :class="compact ? '' : 'divide-y divide-line'">
-    <li v-for="price in service.prices" :key="price.durationMinutes" class="flex justify-between gap-6" :class="compact ? '' : 'py-3'">
-      <span>{{ price.durationMinutes }} {{ copy.ui.minutes }}</span><strong class="text-heading">{{ euro(price.amountEUR) }}</strong>
+    <li v-for="price in service.prices" :key="`${price.durationMinutes}-${price.people ?? 1}`" class="flex justify-between gap-6" :class="compact ? '' : 'py-3'">
+      <span>{{ price.durationMinutes }} {{ copy.ui.minutes }}<template v-if="price.people"> · {{ copy.ui.duo }}</template></span><strong class="text-heading">{{ euro(price.amountEUR) }}</strong>
     </li>
   </ul>
 </template>
