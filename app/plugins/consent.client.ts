@@ -1,4 +1,4 @@
-// Sets Google Consent Mode to "denied" before anything else, then applies a stored choice.
+// Shows the cookie banner when the visitor hasn't chosen yet. Consent defaults are set in <head>.
 export default defineNuxtPlugin(() => {
   useConsent().init()
 })

@@ -1,12 +1,13 @@
 /**
- * Cookie consent for Google Tag Manager (statistics).
+ * Cookie consent for Google Analytics (via Google Tag Manager).
  *
- * Google Tag Manager only loads after the visitor clicks "Accept" (Google Consent Mode v2,
- * "basic" setup). Before that, and after "Reject", no request goes to Google.
+ * The Google tag itself is in <head> on every page (see nuxt.config.ts), with Google Consent
+ * Mode v2 set to "denied" before it loads. So until the visitor clicks "Accept",
+ * Google Analytics sets no cookies. This file shows the banner and passes the choice on.
  * The choice is kept in localStorage on this device only.
  */
 type Choice = 'granted' | 'denied'
-const KEY = 'thianhom-consent'
+const KEY = 'thianhom-consent' // same key as in nuxt.config.ts
 
 declare global {
   interface Window { dataLayer: unknown[] }
@@ -27,17 +28,6 @@ const consentFor = (choice: Choice) => ({
   ad_personalization: 'denied',
 })
 
-let gtmLoaded = false
-function loadGtm(id: string) {
-  if (gtmLoaded || !id) return
-  gtmLoaded = true
-  window.dataLayer.push({ 'gtm.start': Date.now(), 'event': 'gtm.js' })
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`
-  document.head.appendChild(script)
-}
-
 /** Removes Google Analytics cookies after a visitor withdraws consent. */
 function clearAnalyticsCookies() {
   const domains = ['', location.hostname, `.${location.hostname.replace(/^www\./, '')}`]
@@ -54,18 +44,9 @@ export function useConsent() {
 
   /** Runs once in the browser, see plugins/consent.client.ts. */
   function init() {
-    gtag('consent', 'default', { ...consentFor('denied'), wait_for_update: 500 })
     const stored = localStorage.getItem(KEY)
-    if (stored === 'granted' || stored === 'denied') {
-      choice.value = stored
-      if (stored === 'granted') {
-        gtag('consent', 'update', consentFor('granted'))
-        loadGtm(gtmId)
-      }
-    }
-    else if (gtmId) {
-      bannerOpen.value = true
-    }
+    if (stored === 'granted' || stored === 'denied') choice.value = stored
+    else if (gtmId) bannerOpen.value = true
   }
 
   function decide(next: Choice) {
@@ -73,8 +54,7 @@ export function useConsent() {
     choice.value = next
     bannerOpen.value = false
     gtag('consent', 'update', consentFor(next))
-    if (next === 'granted') loadGtm(gtmId)
-    else clearAnalyticsCookies()
+    if (next === 'denied') clearAnalyticsCookies()
   }
 
   return { choice, bannerOpen, decide, init, reopen: () => { bannerOpen.value = true } }

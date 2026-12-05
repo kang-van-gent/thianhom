@@ -8,6 +8,18 @@ import { previewApproved, previewFiles, type PhotoId } from './app/data/salon-ap
 const isLive = process.env.NUXT_PUBLIC_SITE_STAGE === 'live'
 const hideLegalPages = isLive && !business.legalPagesApproved
 
+// Google Tag Manager container. Set NUXT_PUBLIC_GTM_ID='' when building to switch it off.
+const gtmId = process.env.NUXT_PUBLIC_GTM_ID ?? 'GTM-M6KPWRQC'
+const consentKey = 'thianhom-consent' // same key as app/composables/useConsent.ts
+/**
+ * Runs before the Google tag. Consent Mode v2 starts as "denied", so Google Analytics sets no
+ * cookies until the visitor clicks "Accept" in the banner. A stored "Accept" applies straight away.
+ */
+const consentDefault = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var c=null;try{c=localStorage.getItem('${consentKey}')}catch(e){}
+gtag('consent','default',{analytics_storage:c==='granted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());`
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -22,10 +34,9 @@ export default defineNuxtConfig({
       // 'live' shows only owner-approved content. Set NUXT_PUBLIC_SITE_STAGE=live at launch.
       siteStage: 'preview',
       // Final domain without trailing slash, e.g. NUXT_PUBLIC_SITE_URL=https://your-domain.be
-      siteUrl: '',
-      // Google Tag Manager container. Loads only after the visitor accepts statistics cookies.
-      // Override with NUXT_PUBLIC_GTM_ID, or set it to '' to switch it off.
-      gtmId: 'GTM-M6KPWRQC',
+      siteUrl: 'https://thianhommassage.be',
+      // Google Tag Manager container, see `gtmId` above.
+      gtmId,
     },
   },
 
@@ -62,6 +73,13 @@ export default defineNuxtConfig({
         { name: 'color-scheme', content: 'dark' },
         { name: 'theme-color', content: '#0D1C31' },
       ],
+      // The Google tag, right at the start of <head> on every page, as Google asks.
+      script: gtmId
+        ? [
+            { innerHTML: consentDefault, tagPriority: -20 },
+            { src: `https://www.googletagmanager.com/gtm.js?id=${gtmId}`, async: true, tagPriority: -10 },
+          ]
+        : [],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/brand/logo-mark.svg' },
         { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/brand/icon-48.png' },
