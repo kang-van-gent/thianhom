@@ -3,7 +3,7 @@ import type { NuxtError } from '#app'
 
 defineProps<{ error: NuxtError }>()
 const { copy, locale, pathFor } = useSite()
-useHead({ title: () => `${copy.value.ui.notFoundTitle} | Thianhom Massage`, htmlAttrs: { lang: () => LANGUAGE_TAG[locale.value] }, meta: [{ name: 'robots', content: 'noindex' }] })
+useHead({ title: () => brandTitle(copy.value.ui.notFoundTitle), htmlAttrs: { lang: () => LANGUAGE_TAG[locale.value] }, meta: [{ name: 'robots', content: 'noindex' }] })
 </script>
 
 <template>

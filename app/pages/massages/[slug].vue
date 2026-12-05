@@ -7,6 +7,30 @@ if (!service) throw createError({ statusCode: 404, fatal: true })
 
 const text = computed(() => copy.value.services[service.id])
 usePageSeo({ title: `${text.value.name} ${copy.value.seo.serviceSuffix}`, description: `${text.value.sub} ${text.value.focusText}` })
+
+const siteUrl = useRuntimeConfig().public.siteUrl.replace(/\/$/, '')
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: () => JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      'name': text.value.name,
+      'description': text.value.sub,
+      'serviceType': 'Massage',
+      'areaServed': 'Brugge',
+      'provider': siteUrl ? { '@id': `${siteUrl}/#business` } : { '@type': 'HealthAndBeautyBusiness', 'name': 'Thianhom Massage' },
+      ...(service.prices.length ? {
+        offers: service.prices.map(p => ({
+          '@type': 'Offer',
+          'name': `${p.durationMinutes} ${copy.value.ui.minutes}${p.people ? ` (${copy.value.ui.duo})` : ''}`,
+          'price': p.amountEUR,
+          'priceCurrency': 'EUR',
+        })),
+      } : {}),
+    }),
+  }],
+})
 </script>
 
 <template>

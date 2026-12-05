@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { copy, pathFor, business, locale, showLegalPages } = useSite()
 const main = ['massages', 'concerns', 'prices', 'about', 'contact'] as const
+const { reopen } = useConsent()
 const info = computed(() => showLegalPages ? (['privacy', 'cookies', 'legal', 'credits'] as const) : (['credits'] as const))
 </script>
 
@@ -20,7 +21,7 @@ const info = computed(() => showLegalPages ? (['privacy', 'cookies', 'legal', 'c
       </nav>
       <nav :aria-label="copy.ui.info">
         <p class="mb-1 font-semibold text-heading">{{ copy.ui.info }}</p>
-        <ul><li v-for="key in info" :key="key"><NuxtLink :to="pathFor(key)" class="inline-flex min-h-12 min-w-12 items-center hyphens-auto underline-offset-4 hover:underline">{{ copy.nav[key] }}</NuxtLink></li></ul>
+        <ul><li v-for="key in info" :key="key"><NuxtLink :to="pathFor(key)" class="inline-flex min-h-12 min-w-12 items-center hyphens-auto underline-offset-4 hover:underline">{{ copy.nav[key] }}</NuxtLink></li><li><button type="button" class="inline-flex min-h-12 items-center text-left underline-offset-4 hover:underline" @click="reopen">{{ copy.consent.settings }}</button></li></ul>
       </nav>
       <address class="col-span-2 not-italic lg:col-span-1">
         <p class="mb-3 font-semibold text-heading">{{ copy.nav.contact }}</p>

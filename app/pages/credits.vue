@@ -2,7 +2,7 @@
 import credits from '~/data/credits.json'
 
 const { copy } = useSite()
-usePageSeo({ title: `${copy.value.credits.title} | Thianhom Massage`, description: copy.value.credits.intro, noindex: true })
+usePageSeo({ title: copy.value.credits.title, description: copy.value.credits.intro, noindex: true })
 
 /** "CC BY-SA 4.0" becomes the link to that licence's text. */
 function licenseUrl(license: string) {

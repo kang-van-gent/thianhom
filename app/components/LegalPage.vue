@@ -4,7 +4,7 @@ const { copy, business, showLegalPages } = useSite()
 if (!showLegalPages) throw createError({ statusCode: 404, fatal: true })
 
 const doc = computed(() => copy.value.legalPages[props.page])
-usePageSeo({ title: `${doc.value.title} | Thianhom Massage`, description: doc.value.blocks[0]!.p, noindex: true })
+usePageSeo({ title: doc.value.title, description: doc.value.blocks[0]!.p, noindex: true })
 </script>
 
 <template>

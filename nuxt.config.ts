@@ -23,6 +23,9 @@ export default defineNuxtConfig({
       siteStage: 'preview',
       // Final domain without trailing slash, e.g. NUXT_PUBLIC_SITE_URL=https://your-domain.be
       siteUrl: '',
+      // Google Tag Manager container. Loads only after the visitor accepts statistics cookies.
+      // Override with NUXT_PUBLIC_GTM_ID, or set it to '' to switch it off.
+      gtmId: 'GTM-M6KPWRQC',
     },
   },
 
@@ -61,6 +64,7 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/brand/logo-mark.svg' },
+        { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/brand/icon-48.png' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
     },
