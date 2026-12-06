@@ -110,7 +110,8 @@ const galleryPhotos = gallery.filter(name => available(name) && !isStock(name))
       </div>
     </section>
 
-    <!-- 9. Reviews are left out on purpose: none have been verified. -->
+    <!-- 9. Google reviews, loaded in the browser. Hidden when Google returns none. -->
+    <GoogleReviews home />
 
     <!-- 10. Location -->
     <section class="section">

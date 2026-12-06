@@ -18,6 +18,17 @@ Copy `.env.example` to `.env`, or set these variables on your host before runnin
 |---|---|
 | `NUXT_PUBLIC_SITE_STAGE` | `preview` (default) shows all candidate services and legal drafts, and marks every page `noindex`. `live` shows only approved content. |
 | `NUXT_PUBLIC_SITE_URL` | The final domain. Adds canonical, hreflang and sitemap URLs. |
+| `NUXT_GOOGLE_PLACES_API_KEY` | Server only. Turns on the Google reviews (home page section and `/reviews`). |
+| `NUXT_GOOGLE_PLACE_ID` | Optional. The salon's Google Place ID. Without it, the salon is looked up by name and address. |
+
+## Google reviews
+
+`server/api/google-reviews.get.ts` asks the Google Places API (New) for the salon's rating and reviews. The page loads them in the browser through that route, so the key stays on the server and visitors don't connect to Google. Notes:
+
+- Google returns **at most 5 reviews**, chosen by Google. Showing every review needs the Google Business Profile API instead.
+- Reviews are not stored or built into the pages, because Google's terms forbid storing them. Vercel's CDN keeps each language's answer for 12 hours (`CACHE_HOURS`), so there are about 6 paid API calls a day.
+- Reviewer photos are left out on purpose: loading them would send visitors' IP addresses to Google.
+- The route needs a server, so it works with `nuxt build` on Vercel, not with a static `nuxt generate` site.
 
 ## Before going live
 

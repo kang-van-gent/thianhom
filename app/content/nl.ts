@@ -12,7 +12,7 @@ export const nl = {
     stock: 'Sfeerbeeld', minutes: 'minuten', duo: 'duo (2 personen)', scrollHint: 'Veeg om meer te zien', footer: 'Een plek in Brugge om even stil te staan bij jezelf.', info: 'Informatie', explore: 'Ontdek',
     notFoundTitle: 'Deze pagina bestaat niet', notFoundText: 'Misschien is ze verplaatst. Ga terug naar de startpagina, of bel ons gerust.', backHome: 'Terug naar de startpagina',
   },
-  nav: { massages: 'Massages', concerns: 'Klachten', prices: 'Prijzen', about: 'Over ons', contact: 'Contact', privacy: 'Privacy', cookies: 'Cookies', legal: 'Bedrijfsgegevens', credits: 'Beeldverantwoording' },
+  nav: { massages: 'Massages', concerns: 'Klachten', prices: 'Prijzen', about: 'Over ons', contact: 'Contact', reviews: 'Reviews', privacy: 'Privacy', cookies: 'Cookies', legal: 'Bedrijfsgegevens', credits: 'Beeldverantwoording' },
   seo: {
     home: ['Thaise massage in Brugge (Sint-Kruis)', 'Thaise oliemassage, deep tissue en rug-, nek- en schoudermassage aan de Maalse Steenweg 34 in Brugge (Sint-Kruis). Ma–za 10–20 u. Vanaf €70. Bel 0465 02 96 90.'],
     massages: ['Onze massages in Brugge', 'Thaise oliemassage, deep tissue en diepe rug-, nek- en schoudermassage in Brugge (Sint-Kruis). 60, 90 of 120 minuten, ook als duo. Bel voor een afspraak.'],
@@ -20,6 +20,7 @@ export const nl = {
     about: ['Over ons – massagesalon in Brugge', 'Maak kennis met Thianhom Massage: Thaise massage en wellness in Sint-Kruis, Brugge. Een plek om even stil te staan bij jezelf.'],
     prices: ['Prijzen – massage in Brugge', 'Massageprijzen bij Thianhom in Brugge: 60 min €70, 90 min €100, 120 min €130. Duomassage 60 min €130. Bel 0465 02 96 90 voor een afspraak.'],
     contact: ['Contact, route en openingsuren', 'Thianhom Massage, Maalse Steenweg 34, 8310 Brugge (Sint-Kruis). Open maandag tot zaterdag van 10 tot 20 uur. Bel 0465 02 96 90 voor een afspraak.'],
+    reviews: ['Reviews van onze klanten', 'Lees wat klanten op Google schrijven over Thianhom Massage in Brugge (Sint-Kruis). Bel 0465 02 96 90 voor een afspraak.'],
     serviceSuffix: 'in Brugge', concernSuffix: '– massage in Brugge',
   },
   consent: { title: 'Cookies voor statistieken', text: 'Mogen we Google Analytics gebruiken om onze website te verbeteren? Geen advertenties.', accept: 'Akkoord', reject: 'Weigeren', more: 'Meer over cookies', settings: 'Cookie-instellingen' },
@@ -122,6 +123,7 @@ export const nl = {
     legal: { title: 'Bedrijfsgegevens', blocks: [{ h: 'Contact', p: 'Thianhom Massage, Maalse Steenweg 34, 8310 Brugge, België. Telefoon: +32 465 02 96 90.' }] },
     entity: 'Onderneming', number: 'Ondernemingsnummer',
   },
+  reviews: { title: 'Wat klanten over ons zeggen', intro: 'Ervaringen van onze klanten, rechtstreeks van Google.', outOf: 'van 5', stars: '{n} van 5 sterren', count: '{n} reviews op Google', all: 'Alle reviews', more: 'Lees alle reviews op Google', write: 'Schrijf een review', translated: 'Vertaald door Google', loading: 'Reviews worden geladen…', error: 'De reviews kunnen nu niet geladen worden. Je kunt ze wel lezen op Google.', note: 'Deze reviews komen rechtstreeks van Google. We kiezen of bewerken ze niet. Google toont hier maximaal vijf reviews, die Google zelf selecteert.', source: 'Bron: Google Maps' },
   credits: { title: 'Beeldverantwoording', intro: 'De beelden in deze lijst zijn sfeerbeelden. Ze tonen niet onze salon, ons team of onze klanten. Dank aan de makers. We hebben ze verkleind, bijgesneden en licht aangepast van kleur. Sommige hebben we gespiegeld. Aangepaste beelden met een CC BY-SA-licentie vallen onder dezelfde licentie. Sommige foto’s van onze salon zijn digitaal bewerkt.', by: 'door', video: 'Het beeld van het koppel in het park en de video’s van de massage en het kaarslicht komen van Mixkit (Stock Video Free License). De video van de Thaise muurschildering is gemaakt met een CC0-foto van Prof Ranga Sai.' },
   alt: {
     'thai-tables': 'Massagetafels met kleurrijke geweven doeken', 'watpho-diagram': 'Oude tekening van lichaamslijnen in Wat Pho', 'watpho-figures': 'Tekeningen van lichamen met lijnen in de tempel Wat Pho', frangipani: 'Witte frangipanibloemen', 'lotus-pink': 'Roze waterlelie op donker water', 'lotus-pond': 'Vijver vol groene lotusbladeren', 'silk-diamond': 'Thaise zijde met een ruitpatroon', 'foot-hands': 'Twee handen masseren een voet', 'canal-day': 'De Langerei in Brugge, weerspiegeld in het water', 'neck-laptop': 'Een vrouw aan een laptop houdt haar nek vast', 'stretch-floor': 'Een vrouw rekt zich uit op een mat', 'park-run': 'Twee mensen lopen door een groen park', 'shoulder-senior': 'Een oudere vrouw strekt haar schouder aan tafel', 'stretch-senior': 'Een oudere vrouw rekt zich uit aan tafel', 'senior-walk': 'Een ouder koppel wandelt hand in hand', 'couple-park': 'Een ouder koppel geniet samen in het park', kruispoort: 'De Kruispoort, een middeleeuwse stadspoort in Brugge',
