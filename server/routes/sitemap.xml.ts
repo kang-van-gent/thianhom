@@ -14,7 +14,7 @@ export default defineEventHandler((event) => {
 
   const pages: Paths[] = siteStage === 'live' && base
     ? [
-        same('', ''), same('massages/', 'massages/'), same('klachten/', 'body-concerns/'), same('over-ons/', 'about/'), same('contact/', 'contact/'), same('reviews/', 'reviews/'),
+        same('', ''), same('massages/', 'massages/'), same('klachten/', 'body-concerns/'), same('over-ons/', 'about/'), same('contact/', 'contact/'),
         ...(published.some(s => s.prices.length) ? [same('prijzen/', 'prices/')] : []),
         ...published.map(s => same(`massages/${s.slug.nl}/`, `massages/${s.slug.en}/`)),
         ...concerns.map(c => same(`klachten/${c.slug.nl}/`, `body-concerns/${c.slug.en}/`)),

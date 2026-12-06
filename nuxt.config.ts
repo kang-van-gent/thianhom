@@ -29,10 +29,6 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
 
   runtimeConfig: {
-    // Server only. Google reviews: NUXT_GOOGLE_PLACES_API_KEY is required, NUXT_GOOGLE_PLACE_ID is optional
-    // (without it, the salon is looked up by name and address). See server/api/google-reviews.get.ts.
-    googlePlacesApiKey: '',
-    googlePlaceId: '',
     public: {
       // 'preview' shows every candidate page and adds noindex everywhere.
       // 'live' shows only owner-approved content. Set NUXT_PUBLIC_SITE_STAGE=live at launch.
@@ -63,7 +59,6 @@ export default defineNuxtConfig({
       'about': { nl: '/over-ons', en: '/about', th: '/about' },
       'prices': { nl: '/prijzen', en: '/prices', th: '/prices' },
       'contact': { nl: '/contact', en: '/contact', th: '/contact' },
-      'reviews': { nl: '/reviews', en: '/reviews', th: '/reviews' },
       'privacy': { nl: '/privacy', en: '/privacy', th: '/privacy' },
       'cookies': { nl: '/cookies', en: '/cookies', th: '/cookies' },
       'legal': { nl: '/bedrijfsgegevens', en: '/legal-notice', th: '/legal-notice' },

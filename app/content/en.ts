@@ -14,7 +14,7 @@ export const en: Copy = {
     stock: 'Illustrative photo', minutes: 'minutes', duo: 'duo (2 people)', scrollHint: 'Swipe to see more', footer: 'A place in Bruges to take a little time for yourself.', info: 'Information', explore: 'Explore',
     notFoundTitle: 'This page does not exist', notFoundText: 'It may have moved. Go back to the home page, or feel free to call us.', backHome: 'Back to the home page',
   },
-  nav: { massages: 'Massages', concerns: 'Body concerns', prices: 'Prices', about: 'About', contact: 'Contact', reviews: 'Reviews', privacy: 'Privacy', cookies: 'Cookies', legal: 'Legal notice', credits: 'Image credits' },
+  nav: { massages: 'Massages', concerns: 'Body concerns', prices: 'Prices', about: 'About', contact: 'Contact', privacy: 'Privacy', cookies: 'Cookies', legal: 'Legal notice', credits: 'Image credits' },
   seo: {
     home: ['Thai massage in Bruges (Sint-Kruis)', 'Thai oil massage, deep tissue and back, neck and shoulder massage at Maalse Steenweg 34, Bruges (Sint-Kruis). Mon–Sat 10:00–20:00. From €70. Call +32 465 02 96 90.'],
     massages: ['Our massages in Bruges', 'Thai oil massage, deep tissue and deep back, neck and shoulder massage in Bruges (Sint-Kruis). 60, 90 or 120 minutes, also for two. Call to book.'],
@@ -22,7 +22,6 @@ export const en: Copy = {
     about: ['About us – massage salon in Bruges', 'Meet Thianhom Massage: Thai massage and wellness in Sint-Kruis, Bruges. A place to take a little time for yourself.'],
     prices: ['Prices – massage in Bruges', 'Massage prices at Thianhom in Bruges: 60 min €70, 90 min €100, 120 min €130. Duo massage 60 min €130. Call +32 465 02 96 90 to book.'],
     contact: ['Contact, directions and opening hours', 'Thianhom Massage, Maalse Steenweg 34, 8310 Bruges (Sint-Kruis). Open Monday to Saturday, 10:00 to 20:00. Call +32 465 02 96 90 to book.'],
-    reviews: ['Customer reviews', 'Read what customers say on Google about Thianhom Massage in Bruges (Sint-Kruis). Call +32 465 02 96 90 to book.'],
     serviceSuffix: 'in Bruges', concernSuffix: '– massage in Bruges',
   },
   consent: { title: 'Statistics cookies', text: 'May we use Google Analytics to improve our website? No advertising.', accept: 'Accept', reject: 'Reject', more: 'More about cookies', settings: 'Cookie settings' },
@@ -125,7 +124,6 @@ export const en: Copy = {
     legal: { title: 'Legal notice', blocks: [{ h: 'Contact', p: 'Thianhom Massage, Maalse Steenweg 34, 8310 Bruges, Belgium. Phone: +32 465 02 96 90.' }] },
     entity: 'Company', number: 'Enterprise number',
   },
-  reviews: { title: 'What our customers say', intro: 'Experiences from our customers, straight from Google.', outOf: 'out of 5', stars: '{n} out of 5 stars', count: '{n} reviews on Google', all: 'All reviews', more: 'Read all reviews on Google', write: 'Write a review', translated: 'Translated by Google', loading: 'Loading reviews…', error: 'We can’t load the reviews right now. You can still read them on Google.', note: 'These reviews come straight from Google. We do not choose or edit them. Google shows up to five reviews here, selected by Google.', source: 'Source: Google Maps' },
   credits: { title: 'Image credits', intro: 'The pictures in this list are illustrative. They do not show our salon, team or customers. Thank you to their makers. We resized and cropped them, made small colour changes and mirrored some of them. Adapted images with a CC BY-SA licence are shared under the same licence. Some photos of our salon have been digitally edited.', by: 'by', video: 'The picture of the couple in the park and the massage and candlelight videos come from Mixkit (Stock Video Free License). The video of the Thai mural was made from a CC0 photo by Prof Ranga Sai.' },
   alt: {
     'thai-tables': 'Massage tables with colourful woven cloths', 'watpho-diagram': 'Old drawing of body lines at Wat Pho', 'watpho-figures': 'Drawings of bodies with lines at the Wat Pho temple', frangipani: 'White frangipani flowers', 'lotus-pink': 'Pink water lily on dark water', 'lotus-pond': 'Pond full of green lotus leaves', 'silk-diamond': 'Thai silk with a diamond pattern', 'foot-hands': 'Two hands massaging a foot', 'canal-day': 'The Langerei canal in Bruges, reflected in the water', 'neck-laptop': 'A woman at a laptop holding her neck', 'stretch-floor': 'A woman stretching on a mat', 'park-run': 'Two people jogging through a green park', 'shoulder-senior': 'An older woman stretching her shoulder at a table', 'stretch-senior': 'An older woman stretching at a table', 'senior-walk': 'An older couple walking hand in hand', 'couple-park': 'An older couple enjoying the park together', kruispoort: 'The Kruispoort, a medieval city gate in Bruges',

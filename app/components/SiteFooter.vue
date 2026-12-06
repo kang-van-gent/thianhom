@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { copy, pathFor, business, locale, showLegalPages } = useSite()
-const main = ['massages', 'concerns', 'prices', 'reviews', 'about', 'contact'] as const
+const main = ['massages', 'concerns', 'prices', 'about', 'contact'] as const
 const { reopen } = useConsent()
 const info = computed(() => showLegalPages ? (['privacy', 'cookies', 'legal', 'credits'] as const) : (['credits'] as const))
 </script>
