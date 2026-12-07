@@ -4,14 +4,14 @@
  * so nuxt.config.ts can use it to leave unapproved files out of live builds.
  */
 export const previewApproved = {
-  '01-thai-room': false,
-  '02-window-treatment': false,
-  '03-thai-interior': false,
-  '04-brand-lounge': false, // Also check the logo.
-  '05-treatment-space': false,
-  '06-storefront': false, // Also check the window posters. An original photo is best for directions.
-  '07-waiting-area': false,
-  '08-massage-tools': false, // Shown without the two oil bottles, because their labels are made up.
+  '01-thai-room': true,
+  '02-window-treatment': true,
+  '03-thai-interior': true,
+  '04-brand-lounge': true, // Also check the logo.
+  '05-treatment-space': true,
+  '06-storefront': true, // Also check the window posters. An original photo is best for directions.
+  '07-waiting-area': true,
+  '08-massage-tools': true, // Shown without the two oil bottles, because their labels are made up.
 }
 
 export type PhotoId = keyof typeof previewApproved

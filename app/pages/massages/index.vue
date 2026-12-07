@@ -39,7 +39,7 @@ async function choose(value: Need) {
               :class="need === key ? 'bg-ivory text-navy' : 'border border-control text-heading'" @click="choose(key)"
             ><AnimatedIcon :name="item.icon" :size="22" />{{ copy.massages.needs[key] }}</button>
           </div>
-          <ul class="mt-10 grid gap-x-7 gap-y-6 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+          <ul class="mt-10 grid gap-x-7 gap-y-10 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
             <li v-for="service in shown" :key="service.id"><ServiceCard :service="service" /></li>
           </ul>
         </template>

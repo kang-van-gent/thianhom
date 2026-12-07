@@ -27,7 +27,17 @@ const galleryPhotos = gallery.filter(name => available(name) && !isStock(name))
       </div>
     </section>
 
-    <!-- Team photos belong here once the owner supplies them, with consent. -->
+    <!-- Team: photo shared by the owner's family, with her consent -->
+    <section class="section bg-navy">
+      <div data-motion="outro" class="wrap grid items-center gap-9 md:grid-cols-12 md:gap-6">
+        <figure class="md:col-span-5 lg:col-span-4 lg:col-start-2"><div data-motion="photo" class="frame aspect-square"><Pic name="team-yuvadee" sizes="(min-width: 768px) 40vw, 100vw" /></div></figure>
+        <div class="md:col-span-6 md:col-start-7">
+          <h2 data-motion="lines">{{ copy.about.team.title }}</h2>
+          <p data-motion="reveal" class="mt-5 font-semibold text-heading">{{ copy.about.team.name }}<span class="block font-normal text-muted">{{ copy.about.team.role }}</span></p>
+          <p data-motion="reveal" class="lead mt-4 max-w-[38ch]">{{ copy.about.team.text }}</p>
+        </div>
+      </div>
+    </section>
 
     <section class="on-photo section lg:flex lg:min-h-[min(82svh,52rem)] lg:items-center">
       <SectionBackground image="watpho-figures" text="right" layout="tall" :caption="copy.about.rootsCaption" />

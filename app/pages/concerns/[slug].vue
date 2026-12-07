@@ -26,7 +26,7 @@ usePageSeo({ title: `${text.value.name} ${copy.value.seo.concernSuffix}`, descri
         <h2 data-motion="lines">{{ copy.concern.help }}</h2>
         <p data-motion="reveal" class="mt-5 max-w-[56ch] text-[1.2rem]">{{ text.help }}</p>
         <h2 data-motion="lines" class="mt-12 md:mt-16">{{ copy.concern.related }}</h2>
-        <ul v-if="related.length" data-motion="group" class="mt-8 grid gap-x-7 gap-y-6 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul v-if="related.length" data-motion="group" class="mt-8 grid gap-x-7 gap-y-10 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           <li v-for="service in related" :key="service.id"><ServiceCard :service="service" /></li>
         </ul>
         <p v-else class="mt-5">{{ copy.concern.relatedEmpty }}</p>
