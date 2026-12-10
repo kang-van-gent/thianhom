@@ -81,8 +81,11 @@ export default defineNuxtConfig({
           ]
         : [],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/brand/logo-mark.svg' },
+        // Google needs a square icon that is a multiple of 48px, so the header logo (not square) isn't used here.
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/brand/icon-192.png' },
         { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/brand/icon-48.png' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/brand/favicon.svg' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
     },
@@ -101,6 +104,12 @@ export default defineNuxtConfig({
         }
       }
     },
+  },
+
+  // A real permanent redirect for the homepage, so Google moves its ranking and favicon to /nl/.
+  // public/index.html stays as a fallback for hosts that ignore route rules.
+  routeRules: {
+    '/': { redirect: { to: '/nl/', statusCode: 301 } },
   },
 
   nitro: {
